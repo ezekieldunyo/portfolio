@@ -79,6 +79,37 @@
   }
 }
 
+/* ---------- Project screenshots lean toward the mouse (src/components/TiltCard.jsx) ---------- */
+/* The JavaScript only sets --tilt-x, --tilt-y, --glare-x and --glare-y; all the drawing is here.
+   perspective() makes the rotation look 3D: the side nearer the pointer seems to come closer.
+   The card follows the pointer quickly (0.15s while hovering) and settles back slowly (0.6s). */
+@layer components {
+  .tilt {
+    position: relative;
+    transform: perspective(1400px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(var(--lift, 0px));
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .tilt:hover { --lift: -6px; transition-duration: 0.15s; }
+
+  /* A soft patch of light centred on the pointer, like light catching a glossy print. */
+  .tilt-glare {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-xl);
+    pointer-events: none;   /* clicks go through to the link underneath */
+    opacity: 0;
+    transition: opacity 0.4s;
+    background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 50%), rgb(255 255 255 / 0.28), transparent 50%);
+  }
+  .tilt:hover .tilt-glare { opacity: 1; }
+
+  /* No tilt and no light for people who ask for less motion, or on touch screens (no hover). */
+  @media (prefers-reduced-motion: reduce), (hover: none) {
+    .tilt { transform: none; }
+    .tilt-glare { display: none; }
+  }
+}
+
 /* ---------- The one motion moment ---------- */
 /* Built with CSS scroll-driven animations: the animation's progress follows the scroll
    position instead of a clock, so there's no JavaScript.
