@@ -11,9 +11,6 @@ function SubHeading({ id, children }) {
   )
 }
 
-// How far each skill card steps to the right (written out in full so Tailwind finds the classes).
-const stepClasses = ['sm:ml-0', 'sm:ml-6', 'sm:ml-12']
-
 // The logo (or outline icon) for one skill, on a soft square tile.
 // The skill's name is always written under it, so the picture is decorative (aria-hidden).
 function SkillIcon({ name }) {
@@ -80,32 +77,33 @@ export default function About() {
               </ul>
             </section>
           </div>
-
-          <section aria-labelledby="skills-title" className="mt-14">
-            <SubHeading id="skills-title">Skills</SubHeading>
-            {/* One white card per group. From tablet width up, the cards step to the right
-                (0, 1.5rem, 3rem, then again), like a loose stack of cards. */}
-            <div className="mt-5 space-y-3">
-              {skills.map((skill, i) => (
-                <div
-                  key={skill.group}
-                  className={`w-fit rounded-xl border border-line bg-white px-5 pt-4 pb-5 ${stepClasses[i % stepClasses.length]}`}
-                >
-                  <h4 className="text-sm font-semibold text-slate">{skill.group}</h4>
-                  <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-4">
-                    {skill.items.map((item) => (
-                      <li key={item} className="flex w-[5.5rem] flex-col items-center gap-2 text-center">
-                        <SkillIcon name={item} />
-                        <span className="text-xs leading-snug text-ink">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </section>
         </div>
       </div>
+
+      {/* Skills sit under the photo and the text, across the whole width of the page.
+          One white card per group: one column on phones, two on tablets, three on desktops.
+          On desktops the middle column sits a little lower, so the cards look loosely stacked. */}
+      <section aria-labelledby="skills-title" className="mt-16">
+        <SubHeading id="skills-title">Skills</SubHeading>
+        <div className="mt-5 grid items-start gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {skills.map((skill, i) => (
+            <div
+              key={skill.group}
+              className={`rounded-xl border border-line bg-white px-5 pt-4 pb-5 ${i % 3 === 1 ? 'lg:mt-8' : ''}`}
+            >
+              <h4 className="text-sm font-semibold text-slate">{skill.group}</h4>
+              <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-4">
+                {skill.items.map((item) => (
+                  <li key={item} className="flex w-[5.5rem] flex-col items-center gap-2 text-center">
+                    <SkillIcon name={item} />
+                    <span className="text-xs leading-snug text-ink">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
     </section>
   )
 }
