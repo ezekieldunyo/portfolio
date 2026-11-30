@@ -7,6 +7,7 @@ All screenshots were taken from the live sites on 29 November 2026. Desktop shot
 | File | Notes |
 |---|---|
 | `public/img/ezekiel.jpg` | Crop of a casual photo (540×620). Kept on 29 November 2026: it's clearer than the two selfies Ezekiel sent as alternatives. Replace later with a straight-on, head-and-shoulders photo with a slight smile and plain background when Ezekiel has one. |
+| `public/img/ezekiel-avatar.jpg` | 96×96 square crop of `ezekiel.jpg` (head), used as the round icon beside the name in the header. Made on 30 November 2026 with sharp: crop 320×320 from x 115, y 0, then resize. Remake it if the main photo changes. |
 
 ## SecurePush – `public/projects/securepush/`
 

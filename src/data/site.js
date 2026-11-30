@@ -10,6 +10,8 @@ export const site = {
   github: 'https://github.com/ezekieldunyo',
   linkedin: 'https://www.linkedin.com/in/ezekiel-dunyo',
   photo: '/img/ezekiel.jpg',
+  // Small square crop of the same photo (96×96, about 3 KB) for the header icon.
+  avatar: '/img/ezekiel-avatar.jpg',
 }
 
 // The About text Ezekiel approved (docs/CONTENT.md). One string per paragraph.

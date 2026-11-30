@@ -8,7 +8,17 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-20 border-b border-line/70 bg-paper/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-[1320px] items-center justify-between px-5 py-4 sm:px-8 lg:px-14">
-        <Link to="/" className="font-display text-[1.05rem] font-bold tracking-tight">
+        {/* Photo + name together link to the homepage.
+            alt="" because the name is right beside it: a screen reader would otherwise say "Ezekiel Dunyo" twice.
+            No loading="lazy": the header is the first thing on screen, so the photo should load straight away. */}
+        <Link to="/" className="flex items-center gap-3 font-display text-[1.05rem] font-bold tracking-tight">
+          <img
+            src={site.avatar}
+            alt=""
+            width="36"
+            height="36"
+            className="size-9 rounded-full object-cover ring-2 ring-line"
+          />
           {site.name}
         </Link>
         <nav aria-label="Main">

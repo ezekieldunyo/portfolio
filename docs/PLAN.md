@@ -35,7 +35,7 @@ Work through these in order. Tick each box when it's done and Ezekiel has seen i
 - [ ] Ezekiel reads every sentence and confirms he can explain it
 
 ## 6. Launch (Ezekiel does this, with help if he asks)
-- [ ] Push to a new GitHub repository
+- [x] Push to a new GitHub repository — https://github.com/ezekieldunyo/portfolio (30 Nov 2026)
 - [ ] Deploy on Vercel
 - [ ] Add the portfolio link to his CV, GitHub profile and LinkedIn
 
