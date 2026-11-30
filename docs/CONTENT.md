@@ -12,6 +12,7 @@ Everything here was checked against Ezekiel's code and his live sites in Novembe
 - **Email:** ezekieldunyo204@gmail.com
 - **GitHub:** https://github.com/ezekieldunyo
 - **LinkedIn:** https://www.linkedin.com/in/ezekiel-dunyo
+- **This portfolio (live):** https://portfolio-ezekieldunyo.vercel.app
 - **Phone:** do not show it on the website (it's on his CV only).
 - **Photo:** `public/img/ezekiel.jpg` (a temporary crop; see `ASSETS.md`).
 

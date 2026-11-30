@@ -2,6 +2,8 @@
 // Change them here and every page updates.
 export const site = {
   name: 'Ezekiel Dunyo',
+  // The live address. Share previews (LinkedIn, WhatsApp), the sitemap and canonical links use it.
+  url: 'https://portfolio-ezekieldunyo.vercel.app',
   role: 'Full-stack developer',
   location: 'Accra, Ghana',
   intro: 'Full-stack developer in Accra, building secure web apps with PHP, Laravel, React and MySQL.',

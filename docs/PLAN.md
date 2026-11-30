@@ -29,14 +29,14 @@ Work through these in order. Tick each box when it's done and Ezekiel has seen i
 ## 5. Finish
 - [x] Every page checked at 360, 768, 1280 and 1920 px
 - [x] Keyboard-only walkthrough: every link, button and the lightbox
-- [ ] Lighthouse scores meet `CLAUDE.md` — on this computer: Accessibility, Best Practices and SEO 100 on every page; Performance 88–93 (Lighthouse warns this CPU is slower than it expects). Re-check with PageSpeed Insights once it is live on Vercel.
+- [x] Lighthouse scores meet `CLAUDE.md` — PageSpeed Insights on the live homepage (mobile, 30 Nov 2026): Performance, Accessibility, Best Practices and SEO all 100. On this computer: Accessibility, Best Practices and SEO 100 on every page.
 - [x] Titles, meta descriptions, Open Graph images, favicon
 - [x] All external links checked — all 11 project and GitHub links work; Ezekiel confirmed the LinkedIn link opens his profile when signed in (30 Nov 2026).
 - [ ] Ezekiel reads every sentence and confirms he can explain it
 
 ## 6. Launch (Ezekiel does this, with help if he asks)
 - [x] Push to a new GitHub repository — https://github.com/ezekieldunyo/portfolio (30 Nov 2026)
-- [x] Deploy on Vercel — https://portfolio-ten-blond-mo200fviih.vercel.app (30 Nov 2026); all pages, share images and photo checked live
+- [x] Deploy on Vercel — https://portfolio-ezekieldunyo.vercel.app (30 Nov 2026); all pages, share images and photo checked live
 - [ ] Add the portfolio link to his CV, GitHub profile and LinkedIn
 
 ## After 18 December 2026

@@ -5,12 +5,12 @@
 //   dist/index.html                 → the homepage
 //   dist/projects/securepush.html   → /projects/securepush (vercel.json "cleanUrls" serves it without ".html")
 //
-// Share images need a full address (https://...). On Vercel, the site's address is read from
-// VERCEL_PROJECT_PRODUCTION_URL, which Vercel provides during the build. You can also set
-// SITE_URL yourself, e.g. when you add a custom domain.
+// Share images need a full address (https://...). It comes from `url` in src/data/site.js.
+// Change it there if the site moves to a new domain. (A SITE_URL environment variable overrides it.)
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import path from 'node:path'
 import { allPageMeta } from '../src/data/pageMeta.js'
+import { site } from '../src/data/site.js'
 import { heroStack, heroStackSizes } from '../src/data/projects.js'
 
 // The homepage's first-screen screenshots. A <link rel="preload"> in the HTML lets the
@@ -22,10 +22,7 @@ const heroPreloads = heroStack.map(({ src }) => {
 })
 
 const DIST = path.resolve(import.meta.dirname, '..', 'dist')
-const siteUrl = (
-  process.env.SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '')
-).replace(/\/$/, '')
+const siteUrl = (process.env.SITE_URL || site.url).replace(/\/$/, '')
 
 // Characters like " and & must be escaped inside HTML attributes.
 const escape = (text) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -83,4 +80,4 @@ if (siteUrl) {
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
   )
 }
-console.log(siteUrl ? `Share links use ${siteUrl}` : 'No SITE_URL yet: share images use relative paths (fine locally; Vercel fills it in).')
+console.log(`Share links use ${siteUrl}`)
