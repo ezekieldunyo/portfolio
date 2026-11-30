@@ -103,6 +103,17 @@
   }
   .tilt:hover .tilt-glare { opacity: 1; }
 
+  /* The first-screen stack: while it tilts, the three screenshots move apart in depth
+     (translate on the z axis), so they look like separate prints with air between them.
+     preserve-3d lets the children keep their own depth instead of being flattened onto the stack.
+     The tiny resting depths (0, 1px, 2px) keep the front one drawn on top. */
+  .stack.tilt { transform-style: preserve-3d; }
+  .stack.tilt .stack-shot { transition: translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .stack.tilt .stack-middle { translate: 0 0 1px; }
+  .stack.tilt .stack-front  { translate: 0 0 2px; }
+  .stack.tilt:hover .stack-middle { translate: 0 0 40px; }
+  .stack.tilt:hover .stack-front  { translate: 0 0 80px; }
+
   /* No tilt and no light for people who ask for less motion, or on touch screens (no hover). */
   @media (prefers-reduced-motion: reduce), (hover: none) {
     .tilt { transform: none; }

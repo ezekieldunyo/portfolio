@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 
 // Tilts its contents toward the mouse pointer, like a photo you're holding, with a soft light
-// that follows the pointer across it. Used on the homepage project screenshots.
+// that follows the pointer across it. Used on the first-screen screenshot stack (Intro.jsx).
 //
 // How it works: on every mouse move we work out where the pointer is inside the card
 // (0 = left/top edge, 1 = right/bottom edge) and store that in four CSS variables.
@@ -11,7 +11,9 @@ import { useRef } from 'react'
 //
 // Touch screens have no pointer to follow, so only mouse movement counts. With
 // "reduce motion" switched on, the CSS ignores the variables, so nothing moves.
-export default function TiltCard({ children, className = '' }) {
+// glare={false} turns the light off (used on the first-screen stack, where the light would
+// also show in the gaps between the screenshots).
+export default function TiltCard({ children, className = '', glare = true, ...rest }) {
   const ref = useRef(null)
 
   function handlePointerMove(event) {
@@ -35,9 +37,9 @@ export default function TiltCard({ children, className = '' }) {
   }
 
   return (
-    <div ref={ref} onPointerMove={handlePointerMove} onPointerLeave={handlePointerLeave} className={`tilt ${className}`}>
+    <div ref={ref} onPointerMove={handlePointerMove} onPointerLeave={handlePointerLeave} className={`tilt ${className}`} {...rest}>
       {children}
-      <span aria-hidden="true" className="tilt-glare" />
+      {glare && <span aria-hidden="true" className="tilt-glare" />}
     </div>
   )
 }

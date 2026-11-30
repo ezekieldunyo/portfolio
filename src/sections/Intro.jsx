@@ -2,6 +2,7 @@ import { site } from '../data/site'
 import { findProject, findImage, hostOf, heroStack, heroStackSizes } from '../data/projects'
 import BrowserFrame from '../components/BrowserFrame'
 import Screenshot from '../components/Screenshot'
+import TiltCard from '../components/TiltCard'
 
 // The class names place and animate the three screenshots (back to front); see src/index.css.
 const stackClasses = ['stack-back', 'stack-middle', 'stack-front']
@@ -51,7 +52,9 @@ export default function Intro() {
       </div>
 
       <figure className="lg:col-span-7">
-        <div className="stack" role="group" aria-label="Screenshots of three projects">
+        {/* The whole stack leans toward the mouse, and the three screenshots spread apart in depth
+            (see TiltCard.jsx and ".stack.tilt" in index.css). */}
+        <TiltCard className="stack" glare={false} role="group" aria-label="Screenshots of three projects">
           {heroStack.map((shot, i) => {
             const project = findProject(shot.slug)
             return (
@@ -69,7 +72,7 @@ export default function Intro() {
               </BrowserFrame>
             )
           })}
-        </div>
+        </TiltCard>
         <figcaption className="mt-5 text-sm text-slate lg:text-right">
           <span className="font-semibold text-ink">{front.name}</span> checks a project for security problems before it goes to GitHub.
         </figcaption>

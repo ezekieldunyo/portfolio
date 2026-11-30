@@ -3,8 +3,6 @@ import { projects, quickFit, findImage, hostOf } from '../data/projects'
 import BrowserFrame from '../components/BrowserFrame'
 import Screenshot from '../components/Screenshot'
 import ExternalLink from '../components/ExternalLink'
-import TiltCard from '../components/TiltCard'
-
 // Shared look for the small text links under each project.
 const textLink = 'font-semibold underline decoration-line decoration-2 underline-offset-4 transition-colors hover:decoration-cobalt'
 
@@ -20,12 +18,9 @@ function ProjectRow({ project }) {
             (tabIndex -1, aria-hidden) because the "Read the case study" link already does the same job,
             so keyboard users don't have to pass the same link twice. */}
         <Link to={caseStudy} tabIndex={-1} aria-hidden="true" className="group block">
-          {/* TiltCard leans the screenshot toward the mouse (see TiltCard.jsx). The lift on hover is part of it. */}
-          <TiltCard className="grow-into-view">
-            <BrowserFrame address={hostOf(project.live)} className="transition-shadow duration-300 group-hover:shadow-[0_40px_70px_-30px_rgb(22_24_29/0.5)]">
-              <Screenshot image={cover} sizes="(min-width: 1320px) 800px, (min-width: 1024px) 62vw, 92vw" />
-            </BrowserFrame>
-          </TiltCard>
+          <BrowserFrame address={hostOf(project.live)} className="grow-into-view transition-[translate,box-shadow] duration-300 group-hover:-translate-y-1.5 group-hover:shadow-[0_40px_70px_-30px_rgb(22_24_29/0.5)]">
+            <Screenshot image={cover} sizes="(min-width: 1320px) 800px, (min-width: 1024px) 62vw, 92vw" />
+          </BrowserFrame>
         </Link>
         {project.privacyNote && <figcaption className="mt-3 text-sm text-slate">{project.privacyNote}</figcaption>}
       </figure>
