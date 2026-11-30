@@ -1,5 +1,6 @@
 import { site, about, experience, education, skills } from '../data/site'
 import ResponsiveImage from '../components/ResponsiveImage'
+import { skillIcons, logoColour } from '../data/skillIcons'
 
 // A small heading used for Experience, Education and Skills.
 function SubHeading({ id, children }) {
@@ -7,6 +8,26 @@ function SubHeading({ id, children }) {
     <h3 id={id} className="font-display text-xl font-bold tracking-tight">
       {children}
     </h3>
+  )
+}
+
+// How far each skill card steps to the right (written out in full so Tailwind finds the classes).
+const stepClasses = ['sm:ml-0', 'sm:ml-6', 'sm:ml-12']
+
+// The logo (or outline icon) for one skill, on a soft square tile.
+// The skill's name is always written under it, so the picture is decorative (aria-hidden).
+function SkillIcon({ name }) {
+  const icon = skillIcons[name]
+  const Outline = icon?.outline
+  return (
+    <span aria-hidden="true" className="grid size-12 place-items-center rounded-lg bg-white/[0.06]">
+      {icon?.brand && (
+        <svg viewBox="0 0 24 24" className="size-7" fill={logoColour(icon.brand.hex)}>
+          <path d={icon.brand.path} />
+        </svg>
+      )}
+      {Outline && <Outline className="size-7 text-white/85" strokeWidth={1.75} />}
+    </span>
   )
 }
 
@@ -62,14 +83,26 @@ export default function About() {
 
           <section aria-labelledby="skills-title" className="mt-14">
             <SubHeading id="skills-title">Skills</SubHeading>
-            <dl className="mt-4 divide-y divide-line border-y border-line">
-              {skills.map((skill) => (
-                <div key={skill.group} className="grid gap-1 py-3.5 sm:grid-cols-[13rem_1fr] sm:gap-6">
-                  <dt className="text-slate">{skill.group}</dt>
-                  <dd className="font-medium">{skill.items.join(', ')}</dd>
+            {/* One dark card per group. From tablet width up, the cards step to the right
+                (0, 1.5rem, 3rem, then again), like a loose stack of cards. */}
+            <div className="mt-5 space-y-3">
+              {skills.map((skill, i) => (
+                <div
+                  key={skill.group}
+                  className={`w-fit rounded-xl bg-ink px-5 pt-4 pb-5 text-white ${stepClasses[i % stepClasses.length]}`}
+                >
+                  <h4 className="text-sm font-semibold text-white/80">{skill.group}</h4>
+                  <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-4">
+                    {skill.items.map((item) => (
+                      <li key={item} className="flex w-[5.5rem] flex-col items-center gap-2 text-center">
+                        <SkillIcon name={item} />
+                        <span className="text-xs leading-snug text-white/75">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               ))}
-            </dl>
+            </div>
           </section>
         </div>
       </div>
