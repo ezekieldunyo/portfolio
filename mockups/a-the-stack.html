@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction A: The Stack – Ezekiel Dunyo (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Direction A – "The Stack"
+     Idea: the projects are the hero. Real screenshots sit in a stack beside the intro,
+     and spread out into the project list as you scroll (that is the one motion moment). */
+  :root {
+    --paper: #EDEFF2;   /* cool light grey background */
+    --white: #FFFFFF;   /* screenshot frames */
+    --ink:   #16181D;   /* text */
+    --slate: #5B6270;   /* secondary text */
+    --line:  #D3D7DE;   /* hairlines */
+    --cobalt:#2F4DE0;   /* the one accent: links, buttons, focus */
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--paper); color: var(--ink); font: 400 1rem/1.55 "Hanken Grotesk", system-ui, sans-serif; overflow-x: hidden; }
+  a { color: inherit; }
+  a:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 4px; }
+
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+
+  header { display: flex; align-items: center; justify-content: space-between; padding-block: 24px; }
+  .logo { font: 700 1.05rem "Bricolage Grotesque"; text-decoration: none; }
+  nav { display: flex; gap: 28px; align-items: center; }
+  nav a { text-decoration: none; color: var(--slate); font-weight: 500; }
+  nav a:hover { color: var(--ink); }
+  nav .btn-small { color: var(--white); background: var(--ink); padding: 8px 16px; border-radius: 999px; }
+
+  .hero { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 5vw, 80px); align-items: center; min-height: calc(100vh - 88px); padding-bottom: 40px; }
+  h1 { font: 700 clamp(3rem, 6.2vw, 5.6rem)/0.95 "Bricolage Grotesque"; letter-spacing: -0.03em; }
+  .lead { font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.45; max-width: 30ch; margin-top: 24px; }
+
+  /* Fact row, borrowed from Andrei Zagainov: plain facts a recruiter scans for. */
+  .facts { display: grid; grid-template-columns: repeat(3, auto); gap: 24px; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); justify-content: start; }
+  .facts dt { font-size: .82rem; color: var(--slate); }
+  .facts dd { font-weight: 600; }
+  .status { display: inline-flex; align-items: center; gap: 8px; }
+  .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--cobalt); }
+
+  .actions { display: flex; gap: 12px; margin-top: 36px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 14px 24px; border-radius: 999px; font-weight: 600; text-decoration: none; }
+  .btn-primary { background: var(--cobalt); color: var(--white); }
+  .btn-ghost { border: 1.5px solid var(--ink); }
+
+  /* The stack: three real screenshots in simple browser frames with the real addresses. */
+  .stack { position: relative; aspect-ratio: 16 / 12; }
+  .shot { position: absolute; width: 82%; background: var(--white); border-radius: 12px; overflow: hidden;
+          box-shadow: 0 30px 60px -30px rgba(22,24,29,.45); border: 1px solid var(--line); }
+  .shot .bar { height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px; font-size: .75rem; color: var(--slate); border-bottom: 1px solid var(--line); }
+  .shot .bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+  .shot .bar span { margin-left: 10px; }
+  .shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+  .s1 { left: 0; top: 0; transform: rotate(-3deg); }
+  .s2 { left: 9%; top: 9%; transform: rotate(1.5deg); }
+  .s3 { right: 0; top: 18%; }
+  .caption { position: absolute; right: 0; bottom: 0; font-size: .85rem; color: var(--slate); }
+  .caption b { color: var(--ink); }
+
+  @media (max-width: 900px) {
+    header nav a:not(.btn-small) { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 24px; }
+    .facts { grid-template-columns: 1fr 1fr; }
+    .facts div:last-child { grid-column: span 2; }
+    .stack { aspect-ratio: 16 / 13; margin-top: 8px; }
+    .shot { width: 88%; }
+    .shot .bar { height: 24px; font-size: .68rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="logo" href="#">Ezekiel Dunyo</a>
+      <nav aria-label="Main">
+        <a href="#">Projects</a><a href="#">About</a><a class="btn-small" href="#">Contact</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <div>
+        <h1>Ezekiel<br>Dunyo</h1>
+        <p class="lead">Full-stack developer in Accra, building secure web apps with PHP, Laravel, React and MySQL.</p>
+        <dl class="facts">
+          <div><dt>Based in</dt><dd>Accra, Ghana</dd></div>
+          <div><dt>Builds with</dt><dd>PHP, Laravel, React</dd></div>
+          <div><dt>Status</dt><dd class="status">Looking for a junior developer role</dd></div>
+        </dl>
+        <div class="actions">
+          <a class="btn btn-primary" href="#">See my projects</a>
+          <a class="btn btn-ghost" href="#">Email me</a>
+        </div>
+      </div>
+
+      <div class="stack" aria-label="Screenshots of three projects">
+        <figure class="shot s1"><div class="bar"><i></i><i></i><i></i><span>ezekz.free.nf</span></div>
+          <img src="../public/projects/lace-and-line/01-home.webp" width="2400" height="1500" alt="Lace & Line sneaker shop homepage"></figure>
+        <figure class="shot s2"><div class="bar"><i></i><i></i><i></i><span>ai-tutor-rho-one.vercel.app</span></div>
+          <img src="../public/projects/ai-tutor/01-landing.webp" width="2400" height="1500" alt="AI Tutor landing page"></figure>
+        <figure class="shot s3"><div class="bar"><i></i><i></i><i></i><span>securepush.freedev.app</span></div>
+          <img src="../public/projects/securepush/02-report.webp" width="2400" height="2735" alt="SecurePush scan report showing a failed scan"></figure>
+        <p class="caption"><b>SecurePush</b> checks a project for security problems before it goes to GitHub</p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

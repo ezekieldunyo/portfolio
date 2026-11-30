@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction B: Full Width – Ezekiel Dunyo (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+  /* Direction B – "Full Width"
+     Idea: the name is set huge, edge to edge, like a poster; directly under it the first
+     project screenshot starts and grows to full width as you scroll (the one motion moment). */
+  :root {
+    --white: #FAFAF9;  /* background */
+    --ink:   #141414;  /* text and the giant name */
+    --grey:  #6B6B6B;  /* secondary text */
+    --line:  #E2E2DF;  /* hairlines */
+    --green: #0B6E4F;  /* the one accent: status, buttons, focus */
+    --mint:  #DCEFE6;  /* light tint of the accent, for the status pill */
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--white); color: var(--ink); font: 400 1rem/1.55 "Archivo", system-ui, sans-serif; font-stretch: 100%; overflow-x: hidden; }
+  a { color: inherit; }
+  a:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+
+  .wrap { padding: 0 clamp(16px, 3vw, 40px); }
+  header { display: flex; justify-content: space-between; align-items: center; padding-block: 20px; border-bottom: 1px solid var(--line); }
+  header .who { font-weight: 600; }
+  nav { display: flex; gap: 24px; }
+  nav a { text-decoration: none; font-weight: 500; }
+  nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* The giant name: Archivo's width axis lets one family go from condensed (here) to normal (body). */
+  h1 { font-weight: 800; font-stretch: 62%; text-transform: uppercase; line-height: .82;
+       font-size: 17.2vw; /* measured so "EZEKIEL DUNYO" fills the width exactly */ letter-spacing: -0.02em; margin-top: clamp(20px, 3vw, 40px);
+       white-space: nowrap; }
+
+  .row { display: grid; grid-template-columns: 1.3fr 1fr auto; gap: 32px; align-items: end; padding-block: clamp(20px, 3vw, 36px); }
+  .lead { font-size: clamp(1.15rem, 1.6vw, 1.45rem); line-height: 1.4; max-width: 34ch; }
+  .status { display: inline-flex; align-items: center; gap: 10px; background: var(--mint); color: var(--green); font-weight: 600; padding: 8px 14px; border-radius: 999px; }
+  .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+  .where { color: var(--grey); margin-top: 10px; }
+  .actions { display: flex; gap: 10px; }
+  .btn { padding: 14px 22px; font-weight: 600; text-decoration: none; border-radius: 6px; white-space: nowrap; }
+  .btn-primary { background: var(--green); color: #fff; }
+  .btn-ghost { border: 1.5px solid var(--ink); }
+
+  /* First project, starting just inside the first screen. */
+  .first { margin: 0 clamp(16px, 3vw, 40px); border-radius: 14px 14px 0 0; overflow: hidden; border: 1px solid var(--line); border-bottom: 0; }
+  .first img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 7; object-fit: cover; object-position: top; }
+
+  @media (max-width: 900px) {
+    h1 { white-space: normal; font-size: 27vw; }
+    .row { grid-template-columns: 1fr; gap: 20px; }
+    .first img { aspect-ratio: 4 / 3; }
+    nav { gap: 16px; }
+    header .who { display: none; }   /* the giant name already says who this is */
+    header { justify-content: flex-end; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="who">Full-stack developer</span>
+      <nav aria-label="Main"><a href="#">Projects</a><a href="#">About</a><a href="#">Contact</a></nav>
+    </header>
+    <h1>Ezekiel Dunyo</h1>
+    <div class="row">
+      <p class="lead">Full-stack developer in Accra, building secure web apps with PHP, Laravel, React and MySQL.</p>
+      <div>
+        <span class="status">Looking for a junior developer role</span>
+        <p class="where">Accra, Ghana</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="#">See my projects</a>
+        <a class="btn btn-ghost" href="#">Email me</a>
+      </div>
+    </div>
+  </div>
+  <figure class="first">
+    <img src="../public/projects/ai-tutor/03-cards.webp" width="2400" height="1500" alt="AI Tutor showing a learning profile chart and an explanation card">
+  </figure>
+</body>
+</html>

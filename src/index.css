@@ -1,0 +1,124 @@
+/* Fonts are installed from npm (Fontsource) and served from our own site,
+   so there is no request to Google and no flash of the wrong font. */
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
+@import "@fontsource-variable/hanken-grotesk";
+@import "tailwindcss";
+
+/* Design tokens for direction A, "The Stack" (see docs/DESIGN.md).
+   In Tailwind CSS v4 the theme lives here in CSS instead of a tailwind.config.js file.
+   Each variable becomes utility classes, e.g. --color-cobalt gives bg-cobalt, text-cobalt, border-cobalt. */
+@theme {
+  --color-paper: #EDEFF2;   /* page background */
+  --color-white: #FFFFFF;   /* screenshot frames */
+  --color-ink: #16181D;     /* text, dark buttons */
+  --color-slate: #5B6270;   /* secondary text */
+  --color-line: #D3D7DE;    /* hairlines, frame borders */
+  --color-cobalt: #2F4DE0;  /* the only accent: main button, status dot, focus, links */
+
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;  /* name, headings */
+  --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;          /* everything else */
+
+  /* Type scale for headings; clamp() grows smoothly between phone and desktop sizes. */
+  --text-hero: clamp(3rem, 6.2vw, 5.6rem);
+  --text-hero--line-height: 0.95;
+  --text-hero--letter-spacing: -0.03em;
+  --text-section: clamp(2rem, 3.6vw, 3.25rem);
+  --text-section--line-height: 1.05;
+  --text-section--letter-spacing: -0.02em;
+  --text-lead: clamp(1.15rem, 1.5vw, 1.35rem);
+  --text-lead--line-height: 1.45;
+
+  /* Shadow under screenshot frames: one soft shadow, used only on images. */
+  --shadow-shot: 0 30px 60px -30px rgb(22 24 29 / 0.45);
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    /* No smooth scrolling on purpose: it would also animate the jump to the top when you open
+       another page, which feels slow. Menu links jump straight to their section. */
+  }
+  /* Stops anything from causing sideways scrolling on small screens. */
+  body { overflow-x: clip; }
+
+  /* Clear keyboard focus on every link and button: a cobalt ring that only shows for keyboard users. */
+  :focus-visible {
+    outline: 3px solid var(--color-cobalt);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Leaves room so a section reached from the menu isn't hidden under the sticky header. */
+  [id] { scroll-margin-top: 6rem; }
+
+  ::selection { background: var(--color-cobalt); color: var(--color-white); }}
+
+/* ---------- The screenshot stack on the first screen ---------- */
+/* Three framed screenshots overlap, each slightly turned, like prints on a desk.
+   --rest is where each one sits; --spread is where it ends up after you scroll (see below). */
+@layer components {
+  .stack { position: relative; aspect-ratio: 16 / 11.6; }
+  .stack-shot { position: absolute; width: 84%; transform: var(--rest); }
+  .stack-back   { left: 0;  top: 0;   --rest: rotate(-3deg);   --spread: translate(-10%, -14%) rotate(-7deg); }
+  .stack-middle { left: 8%; top: 9%;  --rest: rotate(1.5deg);  --spread: translate(1%, -6%) rotate(4deg); }
+  .stack-front  { right: 0; top: 20%; --rest: none;            --spread: translate(4%, 9%) scale(1.06); }
+}
+
+/* ---------- Speed: skip work for parts of the page you can't see yet ---------- */
+/* content-visibility: auto tells the browser it may skip laying out and drawing a section
+   until it's close to the screen. contain-intrinsic-size gives it a guessed height meanwhile
+   ("auto" means: once it has been drawn, remember its real height). This makes the first
+   load of the long homepage faster without changing how anything looks. */
+@layer components {
+  .render-when-near {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
+  }
+}
+
+/* ---------- The one motion moment ---------- */
+/* Built with CSS scroll-driven animations: the animation's progress follows the scroll
+   position instead of a clock, so there's no JavaScript.
+   1. As you scroll down from the first screen, the stack fans out (from --rest to --spread). Large screens only.
+   2. Each project screenshot grows from 94% to full size as it scrolls into view.
+   It only runs where the browser supports it (@supports) and where the person hasn't asked
+   for less motion. Everywhere else the screenshots simply sit still, which looks finished too. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Only on large screens, where the stack sits beside the intro on the first screen.
+       On phones it's below the text, and fanning out would cover its caption. */
+    @media (min-width: 1024px) {
+      .stack-shot {
+        animation: stack-spread linear both;
+        animation-timeline: scroll(root);   /* progress = how far the page has scrolled */
+        animation-range: 0 80vh;            /* finished after scrolling 80% of a screen */
+      }
+    }
+    .grow-into-view {
+      animation: grow-into-view linear both;
+      animation-timeline: view();         /* progress = how far this element has come into view */
+      animation-range: entry 0% cover 40%;
+    }
+  }
+}
+@keyframes stack-spread {
+  from { transform: var(--rest); }
+  to   { transform: var(--spread); }
+}
+/* Uses `scale` rather than `transform`, so it doesn't clash with the hover lift (which uses `translate`). */
+@keyframes grow-into-view {
+  from { scale: 0.94; }
+  to   { scale: 1; }
+}
+
+/* People who ask their device for less motion get none: no animations or transitions. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

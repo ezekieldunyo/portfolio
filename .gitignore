@@ -1,0 +1,10 @@
+node_modules
+dist
+
+# Made by scripts/make-image-sizes.mjs on every dev and build run
+public/sizes
+src/data/image-manifest.json
+
+.DS_Store
+# Local Claude Code settings (machine-specific paths)
+.claude/

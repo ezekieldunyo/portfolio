@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction C: Night Shift – Ezekiel Dunyo (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Direction C – "Night Shift"
+     Idea: a calm, deep-blue page where one large sentence says what Ezekiel does,
+     and the security scanner's report shows it. The one motion moment: on first load
+     the sentence rises into place, then the screenshot follows. */
+  :root {
+    --navy:  #0C1B33;  /* background */
+    --deep:  #13284A;  /* raised surfaces, browser frame */
+    --text:  #EEF2F8;  /* main text */
+    --muted: #9AABC6;  /* secondary text */
+    --rule:  #24395E;  /* hairlines */
+    --sun:   #F5C64B;  /* the one accent: buttons, status, focus */
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--navy); color: var(--text); font: 400 1rem/1.6 "Geist", system-ui, sans-serif; overflow-x: hidden; }
+  a { color: inherit; }
+  a:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 4px; }
+
+  .wrap { max-width: 1360px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); min-height: 100vh; display: flex; flex-direction: column; }
+  header { display: flex; justify-content: space-between; align-items: center; padding-block: 26px; }
+  .name { font-weight: 600; text-decoration: none; }
+  nav { display: flex; gap: 28px; }
+  nav a { text-decoration: none; color: var(--muted); }
+  nav a:hover { color: var(--text); }
+
+  .hero { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: center; padding-block: 32px; }
+  h1 { font: 400 clamp(2.4rem, 4.4vw, 4.4rem)/1.08 "Newsreader", Georgia, serif; letter-spacing: -0.015em; max-width: 18ch; text-wrap: balance; }
+  .sub { color: var(--muted); margin-top: 24px; max-width: 44ch; font-size: 1.05rem; }
+  .actions { display: flex; gap: 12px; margin-top: 36px; flex-wrap: wrap; }
+  .btn { padding: 14px 24px; border-radius: 8px; font-weight: 600; text-decoration: none; }
+  .btn-primary { background: var(--sun); color: var(--navy); }
+  .btn-ghost { border: 1px solid var(--muted); }
+
+  .browser { background: var(--deep); border-radius: 12px; overflow: hidden; border: 1px solid var(--rule);
+             box-shadow: 0 40px 80px -40px rgba(0,0,0,.7); }
+  .browser .bar { height: 34px; display: flex; align-items: center; justify-content: center; font-size: .8rem; color: var(--muted); border-bottom: 1px solid var(--rule); }
+  .browser img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3.4; object-fit: cover; object-position: top; }
+  figcaption { color: var(--muted); font-size: .9rem; margin-top: 14px; }
+  figcaption b { color: var(--text); font-weight: 600; }
+
+  /* Footer strip, borrowed from Amos Cimpean: status on the left, place and local time on the right. */
+  .strip { display: flex; justify-content: space-between; gap: 16px; padding-block: 20px; border-top: 1px solid var(--rule); color: var(--muted); font-size: .92rem; }
+  .status { display: inline-flex; align-items: center; gap: 10px; color: var(--text); }
+  .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--sun); }
+
+  /* The one motion moment. Each line of the headline rises once; reduced motion skips it. */
+  @keyframes rise { from { opacity: 0; transform: translateY(0.4em); } to { opacity: 1; transform: none; } }
+  h1 { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+  .sub, .actions { animation: rise .7s .12s cubic-bezier(.2,.7,.2,1) both; }
+  .browser { animation: rise .9s .3s cubic-bezier(.2,.7,.2,1) both; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    nav a:not(:last-child) { display: none; }
+    .strip { flex-direction: column; gap: 4px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="name" href="#">Ezekiel Dunyo</a>
+      <nav aria-label="Main"><a href="#">Projects</a><a href="#">About</a><a href="#">Contact</a></nav>
+    </header>
+
+    <main class="hero">
+      <div>
+        <h1>Full-stack developer in Accra, building secure web apps with PHP, Laravel, React and MySQL.</h1>
+        <p class="sub">I'm Ezekiel Dunyo, and I'm looking for a junior software developer or full-stack role.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#">See my projects</a>
+          <a class="btn btn-ghost" href="#">Email me</a>
+        </div>
+      </div>
+      <figure>
+        <div class="browser">
+          <div class="bar">securepush.freedev.app</div>
+          <img src="../public/projects/securepush/02-report.webp" width="2400" height="2735" alt="SecurePush scan report: the scan failed, with findings listed by severity">
+        </div>
+        <figcaption><b>SecurePush</b> checks a project for security problems before it goes to GitHub.</figcaption>
+      </figure>
+    </main>
+
+    <footer class="strip">
+      <span class="status">Looking for a junior developer role</span>
+      <span>Accra, Ghana<span id="time"></span></span>
+    </footer>
+  </div>
+  <script>
+    // Shows Ezekiel's local time next to "Accra, Ghana" (idea from Amos Cimpean's footer).
+    const t = new Date().toLocaleTimeString('en-GB', { timeZone: 'Africa/Accra', hour: '2-digit', minute: '2-digit' });
+    document.getElementById('time').textContent = ', ' + t;
+  </script>
+</body>
+</html>

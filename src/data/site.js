@@ -1,0 +1,50 @@
+// Facts about Ezekiel used across the site. Source: docs/CONTENT.md (the only source of truth).
+// Change them here and every page updates.
+export const site = {
+  name: 'Ezekiel Dunyo',
+  role: 'Full-stack developer',
+  location: 'Accra, Ghana',
+  intro: 'Full-stack developer in Accra, building secure web apps with PHP, Laravel, React and MySQL.',
+  status: 'Looking for a junior developer role',
+  email: 'ezekieldunyo204@gmail.com',
+  github: 'https://github.com/ezekieldunyo',
+  linkedin: 'https://www.linkedin.com/in/ezekiel-dunyo',
+  photo: '/img/ezekiel.jpg',
+}
+
+// The About text Ezekiel approved (docs/CONTENT.md). One string per paragraph.
+export const about = [
+  "I taught myself to code through Codecademy, and the moment that hooked me was launching a social network and watching real people sign up. Since then I've built full-stack apps in PHP, Laravel, React and MySQL, from a code security scanner to an AI tutoring app, and I care about making them secure and easy to use.",
+  "I'm looking for a junior software developer or full-stack role where I can ship real features, learn from experienced engineers and keep growing.",
+]
+
+export const experience = [
+  {
+    role: 'FullStack Development Intern',
+    organisation: 'CodeAlpha',
+    dates: 'September to October 2026',
+    detail: 'Built Wavelink, a social network, and Lace & Line, an online sneaker shop.',
+  },
+]
+
+export const education = [
+  {
+    title: 'NCC Education Level 5 Diploma in Computing',
+    place: 'IPMC College of Technology, Accra',
+    dates: 'March 2025 to 2027 (expected)',
+    detail: 'Final-year project: QuickFit Studio.',
+  },
+  {
+    title: 'NCC Education Level 4 Diploma in Computing (with Business Management)',
+    dates: 'Awarded 27 July 2026',
+  },
+]
+
+export const skills = [
+  { group: 'Languages', items: ['PHP', 'JavaScript', 'SQL', 'HTML', 'CSS'] },
+  { group: 'Frameworks and libraries', items: ['Laravel', 'React', 'Vite', 'React Router', 'Tailwind CSS'] },
+  { group: 'Data', items: ['MySQL', 'PDO', 'Relational database design'] },
+  { group: 'Practices', items: ['REST APIs', 'Authentication (sessions and JSON Web Tokens)', 'CSRF protection', 'Prepared statements', 'Secure file uploads', 'Automated tests'] },
+  { group: 'Tools', items: ['Git', 'GitHub', 'GitHub Actions', 'Docker', 'Vercel', 'Render', 'InfinityFree'] },
+  { group: 'Integrations', items: ['Google Gemini API', 'GitHub REST API', 'Paystack'] },
+]
