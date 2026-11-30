@@ -64,6 +64,15 @@ for (const page of allPageMeta) {
   console.log(`Page HTML: dist/${file}`)
 }
 
+// 404.html: Vercel shows this file, with a "404 Not Found" status, for any address that has
+// no file. It loads the same React app, and React Router's "*" route draws our NotFound page.
+// "noindex" asks search engines not to list it.
+const notFoundHtml = template
+  .replace(/<title>.*?<\/title>/, '<title>Page not found – Ezekiel Dunyo</title>')
+  .replace(/<!-- page-meta[^>]*-->/, '<meta name="robots" content="noindex" />')
+await writeFile(path.join(DIST, '404.html'), notFoundHtml)
+console.log('Page HTML: dist/404.html')
+
 // robots.txt tells search engines they may read every page; the sitemap lists the pages.
 const robots = ['User-agent: *', 'Allow: /', ...(siteUrl ? [`Sitemap: ${siteUrl}/sitemap.xml`] : [])].join('\n') + '\n'
 await writeFile(path.join(DIST, 'robots.txt'), robots)

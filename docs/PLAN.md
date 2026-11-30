@@ -36,7 +36,7 @@ Work through these in order. Tick each box when it's done and Ezekiel has seen i
 
 ## 6. Launch (Ezekiel does this, with help if he asks)
 - [x] Push to a new GitHub repository — https://github.com/ezekieldunyo/portfolio (30 Nov 2026)
-- [ ] Deploy on Vercel
+- [x] Deploy on Vercel — https://portfolio-ten-blond-mo200fviih.vercel.app (30 Nov 2026); all pages, share images and photo checked live
 - [ ] Add the portfolio link to his CV, GitHub profile and LinkedIn
 
 ## After 18 December 2026
