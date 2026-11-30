@@ -6,6 +6,7 @@ const links = [
   { label: 'Email', href: `mailto:${site.email}` },
   { label: 'GitHub', href: site.github },
   { label: 'LinkedIn', href: site.linkedin },
+  { label: 'CV', href: site.cv, download: true },
 ]
 
 export default function Footer() {
@@ -19,6 +20,8 @@ export default function Footer() {
               href={link.href}
               // Links to other sites open in a new tab; "noreferrer" keeps that tab from controlling this one.
               {...(link.href.startsWith('http') && { target: '_blank', rel: 'noreferrer' })}
+              // The CV link saves the PDF instead of opening it.
+              download={link.download}
               className="font-medium text-ink underline decoration-line decoration-2 underline-offset-4 transition-colors hover:decoration-cobalt"
             >
               {link.label}
