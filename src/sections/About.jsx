@@ -20,13 +20,13 @@ function SkillIcon({ name }) {
   const icon = skillIcons[name]
   const Outline = icon?.outline
   return (
-    <span aria-hidden="true" className="grid size-12 place-items-center rounded-lg bg-white/[0.06]">
+    <span aria-hidden="true" className="grid size-12 place-items-center rounded-lg bg-paper">
       {icon?.brand && (
         <svg viewBox="0 0 24 24" className="size-7" fill={logoColour(icon.brand.hex)}>
           <path d={icon.brand.path} />
         </svg>
       )}
-      {Outline && <Outline className="size-7 text-white/85" strokeWidth={1.75} />}
+      {Outline && <Outline className="size-7 text-ink" strokeWidth={1.75} />}
     </span>
   )
 }
@@ -83,20 +83,20 @@ export default function About() {
 
           <section aria-labelledby="skills-title" className="mt-14">
             <SubHeading id="skills-title">Skills</SubHeading>
-            {/* One dark card per group. From tablet width up, the cards step to the right
+            {/* One white card per group. From tablet width up, the cards step to the right
                 (0, 1.5rem, 3rem, then again), like a loose stack of cards. */}
             <div className="mt-5 space-y-3">
               {skills.map((skill, i) => (
                 <div
                   key={skill.group}
-                  className={`w-fit rounded-xl bg-ink px-5 pt-4 pb-5 text-white ${stepClasses[i % stepClasses.length]}`}
+                  className={`w-fit rounded-xl border border-line bg-white px-5 pt-4 pb-5 ${stepClasses[i % stepClasses.length]}`}
                 >
-                  <h4 className="text-sm font-semibold text-white/80">{skill.group}</h4>
+                  <h4 className="text-sm font-semibold text-slate">{skill.group}</h4>
                   <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-4">
                     {skill.items.map((item) => (
                       <li key={item} className="flex w-[5.5rem] flex-col items-center gap-2 text-center">
                         <SkillIcon name={item} />
-                        <span className="text-xs leading-snug text-white/75">{item}</span>
+                        <span className="text-xs leading-snug text-ink">{item}</span>
                       </li>
                     ))}
                   </ul>

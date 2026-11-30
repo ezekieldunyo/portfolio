@@ -52,10 +52,10 @@ export const skillIcons = {
   Paystack: { outline: CreditCard }, // no Paystack logo in simple-icons
 }
 
-// The skill cards are Ink (#16181D). Some brand colours (GitHub, Vercel, Render are black;
-// CSS is dark purple) would vanish on it, so those logos are drawn white instead.
+// Each logo sits on a light Paper (#EDEFF2) tile. Some brand colours (JavaScript yellow,
+// React and Tailwind light blue) would be too faint on it, so those logos are drawn in Ink instead.
 // "Contrast ratio" is the WCAG formula: 3 is the minimum for icons and other graphics.
-const CARD = '#16181D'
+const TILE = '#EDEFF2'
 
 function luminance(hex) {
   const [r, g, b] = [0, 2, 4].map((i) => {
@@ -67,7 +67,7 @@ function luminance(hex) {
 
 export function logoColour(hex) {
   const a = luminance(`#${hex}`)
-  const b = luminance(CARD)
+  const b = luminance(TILE)
   const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
-  return ratio >= 3 ? `#${hex}` : '#FFFFFF'
+  return ratio >= 3 ? `#${hex}` : '#16181D'
 }
