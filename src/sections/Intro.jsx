@@ -20,10 +20,15 @@ export default function Intro() {
   return (
     <section aria-labelledby="intro-title" className="grid items-center gap-12 pt-10 pb-20 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-12 lg:gap-16 lg:pt-6">
       <div className="lg:col-span-5">
-        <h1 id="intro-title" className="font-display text-hero font-bold">
-          Ezekiel<br />Dunyo
+        {/* The name is already in the header, so the big text says what he builds instead.
+            Both lines are inside the <h1>, so search engines and screen readers still get his name. */}
+        <h1 id="intro-title">
+          <span className="block text-lead font-semibold text-slate">{site.greeting}</span>
+          <span className="mt-4 block font-display text-[clamp(2.3rem,4.2vw,3.7rem)] leading-[1.02] font-bold tracking-[-0.025em]">
+            {site.headline}
+          </span>
         </h1>
-        <p className="mt-6 max-w-[30ch] text-lead">{site.intro}</p>
+        <p className="mt-6 text-lead">{site.role}</p>
 
         <dl className="mt-8 grid grid-cols-2 gap-x-8 gap-y-4 border-t border-line pt-5 sm:flex sm:flex-wrap">
           {facts.map((fact) => (

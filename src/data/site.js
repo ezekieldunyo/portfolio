@@ -6,7 +6,12 @@ export const site = {
   url: 'https://portfolio-ezekieldunyo.vercel.app',
   role: 'Full-stack developer',
   location: 'Accra, Ghana',
+  // Used for the page description and link previews.
   intro: 'Full-stack developer in Accra, building secure web apps with PHP, Laravel, React and MySQL.',
+  // The first screen: a small greeting, a big headline, then the role (chosen 1 December 2026).
+  greeting: "Hi, I'm Ezekiel Dunyo",
+  headline: 'I build secure web apps with PHP, Laravel, React and MySQL.',
+  role: 'Full-stack developer in Accra.',
   status: 'Looking for a junior developer role',
   email: 'ezekieldunyo204@gmail.com',
   github: 'https://github.com/ezekieldunyo',

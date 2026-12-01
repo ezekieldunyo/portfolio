@@ -16,8 +16,13 @@ Everything here was checked against Ezekiel's code and his live sites in Novembe
 - **Phone:** do not show it on the website (it's on his CV only).
 - **Photo:** `public/img/ezekiel.jpg` (a temporary crop; see `ASSETS.md`).
 
-### Short intro (for the top of the homepage)
+### Short intro (page description and link previews)
 > Full-stack developer in Accra, building secure web apps with PHP, Laravel, React and MySQL.
+
+### First screen (Ezekiel chose this on 1 December 2026)
+> Hi, I'm Ezekiel Dunyo
+> **I build secure web apps with PHP, Laravel, React and MySQL.**
+> Full-stack developer in Accra.
 
 ### About (Ezekiel's own story, approved 1 December 2026; keep its facts)
 > After high school I wanted a career that could support me and my family. I went to IPMC set on studying cyber security, but the woman I spoke to there told me to learn the basics of web development first. So I enrolled in the NCC Education Level 4 Diploma in Computing, which covered programming, computer systems, networks, databases, web development and maths for computing.
