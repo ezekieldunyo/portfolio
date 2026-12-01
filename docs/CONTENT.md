@@ -19,8 +19,12 @@ Everything here was checked against Ezekiel's code and his live sites in Novembe
 ### Short intro (for the top of the homepage)
 > Full-stack developer in Accra, building secure web apps with PHP, Laravel, React and MySQL.
 
-### About (Ezekiel approved this wording earlier; keep its facts)
-> I taught myself to code through Codecademy, and the moment that hooked me was launching a social network and watching real people sign up. Since then I've built full-stack apps in PHP, Laravel, React and MySQL, from a code security scanner to an AI tutoring app, and I care about making them secure and easy to use.
+### About (Ezekiel's own story, approved 1 December 2026; keep its facts)
+> After high school I wanted a career that could support me and my family. I went to IPMC set on studying cyber security, but the woman I spoke to there told me to learn the basics of web development first. So I enrolled in the NCC Education Level 4 Diploma in Computing, which covered programming, computer systems, networks, databases, web development and maths for computing.
+>
+> At first I wasn't interested, and I spent my spare time practising cyber security on TryHackMe. Building a frontend project and a database project in class changed my mind. Around the same time I was watching Iman Musa on YouTube and learning HTML, CSS and JavaScript on Codecademy and from his crash courses.
+>
+> The moment that hooked me for good was launching a social network and watching real people sign up. Since then I've built full-stack apps in PHP, Laravel, React and MySQL, from a code security scanner to an AI tutoring app, and I still care about making them secure.
 >
 > I'm looking for a junior software developer or full-stack role where I can ship real features, learn from experienced engineers and keep growing.
 
