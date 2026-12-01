@@ -101,9 +101,14 @@ export const heroStack = [
 export const heroStackSizes = '(min-width: 1024px) 620px, 88vw'
 
 // Shown last as "coming soon" until after Ezekiel's project defence on 18 December 2026.
-// Only what docs/CONTENT.md allows: no screenshots, repository, live link or code.
+// Only what docs/CONTENT.md allows: one screenshot (Ezekiel's decision, 1 December 2026),
+// but no repository, live link or code yet.
 export const quickFit = {
   name: 'QuickFit Studio',
+  cover: {
+    src: '/projects/quickfit-studio/01-member-dashboard.webp',
+    alt: "QuickFit Studio member dashboard for a demo member: a welcome banner, her monthly plan with 20 days left, buttons to renew online with Paystack, a workout streak and notifications.",
+  },
   oneLine: 'My final-year project: a gym management system for a gym in Accra.',
   stack: ['Laravel', 'React', 'MySQL', 'Paystack'],
   roles: ['manager', 'assistant', 'trainer', 'member'],

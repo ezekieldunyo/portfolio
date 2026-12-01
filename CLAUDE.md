@@ -17,7 +17,7 @@ Read these before doing anything:
 2. **Ezekiel must be able to explain every line of code and every sentence of copy in an interview.** Prefer plain, readable code over clever code. When you use a technique he may not know (an animation library, a React pattern), add a short comment saying what it does and why, and mention it in your reply.
 3. **Ask before choosing a design direction.** Follow the process in `docs/DESIGN.md`: propose 2–3 distinct directions with a quick visual for each, let Ezekiel pick, record his choice in `docs/DESIGN.md`, then build. Do not reuse the "metro map" idea from the first draft; Ezekiel rejected it.
 4. **Images first.** Ezekiel wants the projects shown with large, high-quality screenshots. Use the files in `public/projects/`. Never hot-link images from the live project sites.
-5. **QuickFit Studio stays private until after 18 December 2026** (Ezekiel's final-year project defence). Show only what `docs/CONTENT.md` allows: no screenshots, no repository link, no code.
+5. **QuickFit Studio stays mostly private until after 18 December 2026** (Ezekiel's final-year project defence). Show only what `docs/CONTENT.md` allows: one screenshot with a "Coming soon" badge (Ezekiel's decision, 1 December 2026), but no other screenshots, no repository link, no code.
 6. **Use the frontend design skill or plugin** when designing or styling pages.
 
 ## Tech stack

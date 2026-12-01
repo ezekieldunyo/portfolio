@@ -135,8 +135,9 @@ Order on the site (suggested; Ezekiel can change it): **SecurePush, AI Tutor, Wa
 - **One line:** Ezekiel's final-year project: a gym management system for a gym in Accra.
 - **Show only:** name, the one line, the stack (Laravel, React, MySQL, Paystack), the four roles (manager, assistant, trainer, member), and "Case study after my project defence in December 2026."
 - **Allowed highlight:** online payments are re-checked with Paystack and recorded only once, even if the same confirmation arrives twice.
-- **Not yet:** screenshots, repository, code, test numbers. Revisit after 18 December 2026.
-- **After 18 December (Ezekiel, 1 December 2026):** the QuickFit card and case study show real UI screenshots. They're already captured in the git-ignored `private/quickfit-studio/` folder (see `docs/ASSETS.md`).
+- **One screenshot now (Ezekiel, 1 December 2026):** the member dashboard (`public/projects/quickfit-studio/01-member-dashboard.webp`) with a "Coming soon" badge in its top-left corner, so visitors see it is still in development. Caption: "Still in development. Names and numbers are demo data."
+- **Not yet:** other screenshots, repository, code, test numbers. Revisit after 18 December 2026.
+- **After 18 December (Ezekiel, 1 December 2026):** the QuickFit card and case study show real UI screenshots. The rest are already captured in the git-ignored `private/quickfit-studio/` folder (see `docs/ASSETS.md`).
 
 ---
 

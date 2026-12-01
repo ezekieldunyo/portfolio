@@ -59,20 +59,23 @@ function ProjectRow({ project }) {
   )
 }
 
-// QuickFit Studio stays private until after 18 December 2026: no screenshot and no links, only what CONTENT.md allows.
+// QuickFit Studio is still in development until after 18 December 2026: one screenshot with a
+// "Coming soon" badge, but no case study, live link or code yet (only what CONTENT.md allows).
 function ComingSoon() {
   return (
     <article aria-labelledby="quickfit-title" className="render-when-near grid gap-8 border-t border-line py-14 lg:grid-cols-12 lg:gap-12 lg:py-20">
-      <div className="rounded-xl border border-dashed border-slate/50 p-6 sm:p-10 lg:col-span-8">
-        <p className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-sm font-semibold">
+      {/* "relative" lets the badge sit on top of the screenshot: "absolute" places it
+          against this box, in the top-left corner (left-4 top-12 clears the browser bar). */}
+      <figure className="relative lg:col-span-8">
+        <BrowserFrame address="QuickFit Studio – in development">
+          <Screenshot image={quickFit.cover} sizes="(min-width: 1320px) 800px, (min-width: 1024px) 62vw, 92vw" />
+        </BrowserFrame>
+        <p className="absolute top-12 left-4 inline-flex items-center gap-2 rounded-full bg-ink px-3 py-1.5 text-sm font-semibold text-white shadow-lg">
           <span aria-hidden="true" className="size-2 rounded-full bg-cobalt" />
           Coming soon
         </p>
-        <p className="mt-6 max-w-[48ch] font-display text-2xl leading-snug font-medium tracking-tight sm:text-3xl">
-          {quickFit.highlight}
-        </p>
-        <p className="mt-6 text-slate">{quickFit.note}</p>
-      </div>
+        <figcaption className="mt-3 text-sm text-slate">Still in development. Names and numbers are demo data.</figcaption>
+      </figure>
 
       <div className="lg:col-span-4 lg:pt-2">
         <h3 id="quickfit-title" className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
@@ -89,6 +92,8 @@ function ComingSoon() {
             <dd className="font-medium first-letter:uppercase">{quickFit.roles.slice(0, -1).join(', ')} and {quickFit.roles.at(-1)}</dd>
           </div>
         </dl>
+        <p className="mt-6 border-t border-line pt-5">{quickFit.highlight}</p>
+        <p className="mt-4 text-slate">{quickFit.note}</p>
       </div>
     </article>
   )

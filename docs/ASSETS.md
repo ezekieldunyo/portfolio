@@ -56,7 +56,7 @@ Better later: Ezekiel posts from his own demo account, and those posts are captu
 
 ## QuickFit Studio
 
-No images on the site until after 18 December 2026.
+On the site now (Ezekiel's decision, 1 December 2026): only `public/projects/quickfit-studio/01-member-dashboard.webp` (2880×1800, WebP quality 82, made from the PNG below), shown with a "Coming soon" badge. No other images until after 18 December 2026.
 
 Screenshots are ready and waiting in `private/quickfit-studio/` (captured 1 December 2026 from the local app at gym-management.test, logged in with the seeded demo accounts). That folder is **git-ignored and outside `public/`**, so the images never reach GitHub or a build. After 18 December: convert the ones Ezekiel picks to WebP, move them to `public/projects/quickfit-studio/`, and add them to this table.
 
