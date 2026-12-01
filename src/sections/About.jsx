@@ -11,13 +11,14 @@ function SubHeading({ id, children }) {
   )
 }
 
-// The logo (or outline icon) for one skill, on a soft square tile.
+// The logo (or outline icon) for one skill, drawn straight onto the card with no tile
+// behind it, so it sits on the same background as the rest of the card.
 // The skill's name is always written under it, so the picture is decorative (aria-hidden).
 function SkillIcon({ name }) {
   const icon = skillIcons[name]
   const Outline = icon?.outline
   return (
-    <span aria-hidden="true" className="grid size-12 place-items-center rounded-lg bg-paper">
+    <span aria-hidden="true" className="grid size-12 place-items-center">
       {icon?.brand && (
         <svg viewBox="0 0 24 24" className="size-7" fill={logoColour(icon.brand.hex)}>
           <path d={icon.brand.path} />
