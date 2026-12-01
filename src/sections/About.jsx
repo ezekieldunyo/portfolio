@@ -1,14 +1,16 @@
 import { site, about, experience, education, skills } from '../data/site'
 import ResponsiveImage from '../components/ResponsiveImage'
 import { skillIcons, logoColour } from '../data/skillIcons'
-import { aboutHighlights } from '../data/aboutHighlights'
+import { aboutHighlights, aboutLinks } from '../data/aboutHighlights'
+import ExternalLink from '../components/ExternalLink'
 
 // The About text sits on the Paper page background, so logo colours are checked against Paper.
 const PAPER = '#EDEFF2'
 
-// One regular expression that finds any of the highlight words, e.g. /(IPMC|cyber security|...)/.
+// One regular expression that finds any of the highlight words or linked names,
+// e.g. /(IPMC|cyber security|...|Bro Code)/.
 // The brackets "capture" the match, so text.split() keeps the matched words in its result.
-const highlightPattern = new RegExp(`(${Object.keys(aboutHighlights).join('|')})`)
+const highlightPattern = new RegExp(`(${[...Object.keys(aboutHighlights), ...Object.keys(aboutLinks)].join('|')})`)
 
 // A small icon shown right after a highlighted word, sized to the text (1em).
 // The word itself is written next to it, so the icon is decorative (aria-hidden).
@@ -24,16 +26,25 @@ function InlineIcon({ icon }) {
   )
 }
 
-// Turns the About paragraphs into React elements, making the first appearance of each
-// highlight word bold with its icon. `seen` remembers words already highlighted in
-// earlier paragraphs, so each word is only highlighted once on the whole page.
+// Turns the About paragraphs into React elements. The first appearance of each highlight
+// word becomes bold with its icon, and the first appearance of each linked name becomes a
+// link to that person's YouTube channel. `seen` remembers words already handled in earlier
+// paragraphs, so each one is only highlighted or linked once on the whole page.
 function highlightAbout(paragraphs) {
   const seen = new Set()
   return paragraphs.map((text) =>
     text.split(highlightPattern).map((part, i) => {
       const icon = aboutHighlights[part]
-      if (!icon || seen.has(part)) return part
+      const link = aboutLinks[part]
+      if ((!icon && !link) || seen.has(part)) return part
       seen.add(part)
+      if (link) {
+        return (
+          <ExternalLink key={i} href={link} className="font-semibold text-ink underline decoration-line decoration-2 underline-offset-4 transition-colors hover:decoration-cobalt">
+            {part}
+          </ExternalLink>
+        )
+      }
       return (
         <strong key={i} className="font-semibold whitespace-nowrap text-ink">
           {part}
