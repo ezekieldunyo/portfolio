@@ -8,3 +8,7 @@ src/data/image-manifest.json
 .DS_Store
 # Local Claude Code settings (machine-specific paths)
 .claude/
+
+# QuickFit Studio screenshots: private until after the 18 December 2026 defence.
+# Kept outside public/ so they never reach a build or GitHub.
+private/

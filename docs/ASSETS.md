@@ -56,7 +56,23 @@ Better later: Ezekiel posts from his own demo account, and those posts are captu
 
 ## QuickFit Studio
 
-No images until after 18 December 2026.
+No images on the site until after 18 December 2026.
+
+Screenshots are ready and waiting in `private/quickfit-studio/` (captured 1 December 2026 from the local app at gym-management.test, logged in with the seeded demo accounts). That folder is **git-ignored and outside `public/`**, so the images never reach GitHub or a build. After 18 December: convert the ones Ezekiel picks to WebP, move them to `public/projects/quickfit-studio/`, and add them to this table.
+
+| File (PNG, 2880×1800; mobile 1170×2532) | Shows | Notes |
+|---|---|---|
+| `01-member-dashboard.png` | Member's "My Membership" page: greeting, plan and days left, renew online, streak, notifications | Best cover candidate |
+| `02-member-training.png` | Member's training plan | |
+| `03-member-payments.png` | Member's payments and receipts | |
+| `04-member-dashboard-mobile.png` | Member dashboard on a phone | |
+| `05-manager-dashboard.png` | Manager dashboard: member counts by status, income | Income shows GH₵ 0.00 for today/week/month (demo data dates). Retake with fresh demo data if used |
+| `06-manager-reports.png` | Reports & Analytics | |
+| `07-manager-renewals.png` | Renewals & Reminders | |
+| `08-trainer-dashboard.png` | Trainer dashboard | |
+| `09-front-desk.png` | Assistant's front desk: find a member to check in | Mostly empty (no check-ins today); search hint shows a sample phone number |
+
+All names, numbers and phone numbers are seeded demo data, not real members.
 
 ## Retaking screenshots
 
