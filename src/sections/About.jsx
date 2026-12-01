@@ -1,6 +1,50 @@
 import { site, about, experience, education, skills } from '../data/site'
 import ResponsiveImage from '../components/ResponsiveImage'
 import { skillIcons, logoColour } from '../data/skillIcons'
+import { aboutHighlights } from '../data/aboutHighlights'
+
+// The About text sits on the Paper page background, so logo colours are checked against Paper.
+const PAPER = '#EDEFF2'
+
+// One regular expression that finds any of the highlight words, e.g. /(IPMC|cyber security|...)/.
+// The brackets "capture" the match, so text.split() keeps the matched words in its result.
+const highlightPattern = new RegExp(`(${Object.keys(aboutHighlights).join('|')})`)
+
+// A small icon shown right after a highlighted word, sized to the text (1em).
+// The word itself is written next to it, so the icon is decorative (aria-hidden).
+function InlineIcon({ icon }) {
+  const Outline = icon.outline
+  if (Outline) {
+    return <Outline aria-hidden="true" className="ml-1 inline size-[1em] align-[-0.125em] text-ink" strokeWidth={2} />
+  }
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="ml-1 inline size-[0.9em] align-[-0.1em]" fill={logoColour(icon.brand.hex, PAPER)}>
+      <path d={icon.brand.path} />
+    </svg>
+  )
+}
+
+// Turns the About paragraphs into React elements, making the first appearance of each
+// highlight word bold with its icon. `seen` remembers words already highlighted in
+// earlier paragraphs, so each word is only highlighted once on the whole page.
+function highlightAbout(paragraphs) {
+  const seen = new Set()
+  return paragraphs.map((text) =>
+    text.split(highlightPattern).map((part, i) => {
+      const icon = aboutHighlights[part]
+      if (!icon || seen.has(part)) return part
+      seen.add(part)
+      return (
+        <strong key={i} className="font-semibold whitespace-nowrap text-ink">
+          {part}
+          <InlineIcon icon={icon} />
+        </strong>
+      )
+    }),
+  )
+}
+
+const aboutParagraphs = highlightAbout(about)
 
 // A small heading used for Experience, Education and Skills.
 function SubHeading({ id, children }) {
@@ -45,9 +89,10 @@ export default function About() {
         </div>
 
         <div className="lg:col-span-8 lg:pt-3">
-          <div className="max-w-[62ch] space-y-5 text-lead">
-            {about.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+          {/* The story is in Slate so the bold Ink highlight words stand out against it. */}
+          <div className="max-w-[62ch] space-y-5 text-lead text-slate">
+            {aboutParagraphs.map((paragraph, i) => (
+              <p key={about[i]}>{paragraph}</p>
             ))}
           </div>
 
