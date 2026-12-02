@@ -16,8 +16,8 @@ export const site = {
   email: 'ezekieldunyo204@gmail.com',
   github: 'https://github.com/ezekieldunyo',
   linkedin: 'https://www.linkedin.com/in/ezekiel-dunyo',
-  // Ezekiel's CV for the website (no phone number). Replace the file in public/cv/ to update it.
-  cv: '/cv/Ezekiel_Dunyo_CV.pdf',
+  // Ezekiel's resume for the website (no phone number). Replace the file in public/resume/ to update it.
+  resume: '/resume/Ezekiel_Dunyo_Resume.pdf',
   photo: '/img/ezekiel.jpg',
   // Small square crop of the same photo (96×96, about 3 KB) for the header icon.
   avatar: '/img/ezekiel-avatar.jpg',

@@ -31,8 +31,8 @@ export default function Contact() {
           </ExternalLink>
         </li>
         <li>
-          <a href={site.cv} download className="font-semibold underline decoration-white/30 decoration-2 underline-offset-4 transition-colors hover:decoration-white focus-visible:outline-white">
-            Download CV (PDF)
+          <a href={site.resume} download className="font-semibold underline decoration-white/30 decoration-2 underline-offset-4 transition-colors hover:decoration-white focus-visible:outline-white">
+            Download resume (PDF)
           </a>
         </li>
       </ul>
