@@ -56,7 +56,7 @@ export default function Intro() {
         </div>
         {/* "download" tells the browser to save the PDF instead of opening it in place. */}
         <a href={site.cv} download className="mt-5 inline-block font-semibold underline decoration-line decoration-2 underline-offset-4 transition-colors hover:decoration-cobalt">
-          Download my CV <span className="font-normal text-slate">(PDF, 42 KB)</span>
+          Download my CV <span className="font-normal text-slate">(PDF)</span>
         </a>
       </div>
 
